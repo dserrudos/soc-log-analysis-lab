@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dónde están los registros · SOC Evidence Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="files.css?v=20260926b">
+</head>
+<body>
+  <header class="app-header"><a href="files.html?v=20260926c" class="brand">◇ SOC Evidence Lab</a><span>Guía de fuentes</span><span class="local-badge">● LOCAL</span></header>
+  <main class="files-layout guide-page">
+    <div class="page-heading"><div><p class="eyebrow">EMPIEZA AQUÍ · SIN EXPERIENCIA PREVIA</p><h1>Dónde están los registros y cómo traerlos</h1><p>Primero identifica tu sistema y la actividad que buscas. Después exporta una <strong>copia</strong>, elige el formato indicado y súbela al laboratorio.</p></div><a href="files.html?v=20260926c" class="button-primary">Volver a importar fuentes</a></div>
+    <section class="panel guide-system" aria-labelledby="mapa-title">
+      <p class="eyebrow">MAPA RÁPIDO</p><h2 id="mapa-title">¿Dónde miro?</h2>
+      <p class="muted">En pantallas pequeñas, desliza la tabla hacia los lados.</p>
+      <div class="table-wrap"><table class="guide-table"><thead><tr><th>Sistema y objetivo</th><th>Dónde verlo</th><th>Archivo habitual o exportación</th><th>Formato en el laboratorio</th></tr></thead><tbody>
+        <tr><th scope="row">Windows · inicios de sesión y archivos</th><td>Visor de eventos → Registros de Windows → Seguridad</td><td><code>%SystemRoot%\System32\winevt\Logs\Security.evtx</code>. Exporta una copia desde el Visor.</td><td>Windows · EVTX binario</td></tr>
+        <tr><th scope="row">Windows · Sysmon, si está instalado</th><td>Visor de eventos → Registros de aplicaciones y servicios → Microsoft → Windows → Sysmon → Operational</td><td>Canal <code>Microsoft-Windows-Sysmon/Operational</code>. Exporta una copia <code>.evtx</code>.</td><td>Windows · EVTX binario</td></tr>
+        <tr><th scope="row">Ubuntu / Debian · accesos SSH</th><td>Terminal: <code>/var/log/auth.log</code> si existe; si no, diario de <code>systemd</code> con <code>journalctl -u ssh</code></td><td>Copia de texto <code>ssh-auth.log</code> que crearás con los pasos de abajo.</td><td>Linux · auth.log (SSH)</td></tr>
+        <tr><th scope="row">RHEL / Fedora · accesos SSH</th><td>Terminal: <code>/var/log/secure</code> si existe; si no, <code>journalctl -u sshd</code></td><td>Copia de texto <code>ssh-auth.log</code>.</td><td>Linux · auth.log (SSH)</td></tr>
+        <tr><th scope="row">Linux · actividad de archivos auditada</th><td>Terminal: <code>/var/log/audit/audit.log</code> si <code>auditd</code> está instalado y configurado</td><td>Exportación de texto <code>files-audit.log</code> con <code>ausearch --raw</code>.</td><td>Linux · auditd (archivos)</td></tr>
+        <tr><th scope="row">Linux · cambios de archivos observados</th><td>Una captura temporal con <code>inotify</code> sobre una carpeta de práctica</td><td><code>linux-file-inotify.jsonl</code> generado mientras ocurren las acciones.</td><td>Linux · inotify (cambios observados)</td></tr>
+      </tbody></table></div>
+      <p class="guide-caution">«Dónde se guarda» no siempre significa «archivo listo para subir»: Windows usa canales de eventos y Linux puede guardar SSH en el diario. Los registros de archivos solo existen si la auditoría estaba activada <strong>antes</strong> de la acción.</p>
+    </section>
+    <section class="panel guide-system" aria-labelledby="pasos-title"><p class="eyebrow">PRIMERA PRUEBA</p><h2 id="pasos-title">De cero a tu primer análisis</h2><ol><li>Si aún no tienes registros, pulsa <strong>Cargar ejemplo</strong> o genera un escenario ficticio en la página principal. No necesitas IA ni configurar el sistema.</li><li>Para tus propios registros, usa una VM o equipo de laboratorio. Sigue el bloque Windows o Linux de esta página.</li><li>Vuelve a <strong>Añade registros al caso</strong>, selecciona el archivo exportado y comprueba cuántos eventos se incorporaron y cuántos se omitieron.</li><li>Abre <strong>Investigación</strong>, mira el registro original y anota qué demuestra y qué sigue sin saberse.</li></ol></section>
+    <section class="panel guide-system" aria-labelledby="windows-title">
+      <p class="eyebrow">WINDOWS · PASO A PASO</p><h2 id="windows-title">Exporta Seguridad en formato EVTX</h2>
+      <ol><li>Pulsa <kbd>Win</kbd> + <kbd>R</kbd>, escribe <code>eventvwr.msc</code> y abre el Visor de eventos.</li><li>En el árbol izquierdo, abre <strong>Registros de Windows → Seguridad</strong>. Busca eventos <code>4624</code> (acceso aceptado), <code>4625</code> (rechazado), <code>4663</code> (acceso a objeto) y <code>4660</code> (borrado).</li><li>Para un archivo pequeño, usa <strong>Filtrar registro actual…</strong> con esos ID y luego <strong>Guardar eventos filtrados como…</strong>. Guarda <code>Security-soc-lab.evtx</code> en tu Escritorio.</li><li>En SOC Evidence Lab, elige <strong>Windows · EVTX binario</strong> y selecciona la copia. Si supera 5 MB, acota el filtro o el intervalo y vuelve a exportar.</li></ol>
+      <p>También puedes exportar los ID reconocidos desde PowerShell con permisos para leer Seguridad:</p>
+      <pre><code>$desk = [Environment]::GetFolderPath('Desktop')
+wevtutil epl Security "$desk\Security-soc-lab.evtx" /q:"*[System[(EventID=4624 or EventID=4625 or EventID=4663 or EventID=4660)]]"</code></pre>
+      <h3>¿Buscas creación o cambio de archivos?</h3><p>Si Sysmon está disponible, su canal aparece en <strong>Registros de aplicaciones y servicios → Microsoft → Windows → Sysmon → Operational</strong>. Expórtalo por separado como <code>.evtx</code> e impórtalo como segunda fuente. Su evento de creación puede significar creación <em>o sobrescritura</em>; comprueba el detalle antes de afirmarlo.</p>
+      <pre><code>wevtutil epl Microsoft-Windows-Sysmon/Operational "$desk\Sysmon-soc-lab.evtx"</code></pre>
+      <h3>Si no aparecen 4663 o 4660</h3><p>No es un error de importación. Para registrar actividad de archivos, Windows necesita la directiva <strong>Auditar sistema de archivos</strong> y una entrada de auditoría (SACL) en la carpeta concreta. En una VM, abre <code>secpol.msc</code> → <strong>Directivas avanzadas de auditoría → Acceso a objetos → Auditar sistema de archivos</strong>, activa éxitos y configura la pestaña <strong>Seguridad → Opciones avanzadas → Auditoría</strong> de una carpeta de prueba. Después realiza una acción nueva y vuelve a exportar. El evento 4663 con derecho DELETE no confirma por sí solo un borrado; 4660 registra la eliminación.</p>
+    </section>
+    <section class="panel guide-system" aria-labelledby="linux-title">
+      <p class="eyebrow">LINUX · PASO A PASO</p><h2 id="linux-title">Exporta accesos SSH</h2>
+      <p>Comprueba primero si tienes un archivo de autenticación:</p><pre><code>ls -l /var/log/auth.log /var/log/secure 2&gt;/dev/null</code></pre>
+      <p>Si existe <code>/var/log/auth.log</code> (Ubuntu/Debian) o <code>/var/log/secure</code> (RHEL/Fedora), exporta solo las líneas de SSH. Usa <strong>una</strong> de estas opciones:</p>
+      <pre><code>sudo grep 'sshd' /var/log/auth.log &gt; "$HOME/ssh-auth.log"
+# En RHEL/Fedora, sustituye la ruta por /var/log/secure</code></pre>
+      <p>Si no existe ese archivo, prueba el diario de systemd. <code>ssh</code> y <code>sshd</code> son nombres de unidad habituales según la distribución:</p>
+      <pre><code>sudo journalctl -u ssh -u sshd --since today --no-pager -o short | grep 'sshd' &gt; "$HOME/ssh-auth.log"</code></pre>
+      <p>Abre <code>~/ssh-auth.log</code> para confirmar que contiene líneas <code>sshd</code> con <code>Failed</code>, <code>Accepted</code> o <code>Invalid user</code>. Importa el archivo como <strong>Linux · auth.log (SSH)</strong>. Si las líneas empiezan por mes y día, indica el año y la zona horaria del equipo; las líneas con fecha ISO y zona incorporada usan su propia hora. Un <code>Invalid user</code> indica rechazo antes de comprobar una contraseña, no un intento fallido de contraseña.</p>
+      <h3>Actividad de archivos: auditd</h3><p><code>/var/log/audit/audit.log</code> es la ubicación habitual si <code>auditd</code> está instalado. Ese archivo no registra automáticamente cada creación o borrado: configura una carpeta pequeña en una VM y genera acciones después.</p>
+      <pre><code>mkdir -p "$HOME/Documents/soc-lab"
+sudo auditctl -a always,exit -F arch=b64 -F dir="$HOME/Documents/soc-lab" -F perm=wa -k soc_files
+# Crea, modifica y elimina un archivo dentro de soc-lab; luego exporta:
+sudo ausearch -k soc_files --raw --start today &gt; "$HOME/files-audit.log"</code></pre>
+      <p>Importa <code>~/files-audit.log</code> como <strong>Linux · auditd (archivos)</strong>. Al terminar la práctica, quita la regla temporal:</p>
+      <pre><code>sudo auditctl -d always,exit -F arch=b64 -F dir="$HOME/Documents/soc-lab" -F perm=wa -k soc_files</code></pre>
+      <p class="guide-caution">Si <code>auditctl</code> o <code>ausearch</code> no existen, falta instalar/configurar auditd. No apliques reglas amplias a carpetas de trabajo o del sistema; esta práctica está pensada para tu VM.</p>
+      <h3>Sin auditd: observa una carpeta con inotify</h3><p>El capturador <code>scripts/capture-real-linux.py</code> del proyecto registra cambios reales del kernel en una carpeta de práctica de tu usuario. No requiere administrador. Guarda una copia <code>linux-file-inotify.jsonl</code> importable con el formato <strong>Linux · inotify (cambios observados)</strong>. Este mecanismo ve rutas y acciones, pero <strong>no identifica la cuenta ni el proceso</strong>; para atribución necesitas auditd.</p>
+    </section>
+    <section class="panel guide-system" aria-labelledby="limites-title"><p class="eyebrow">ANTES DE SUBIR UN ARCHIVO</p><h2 id="limites-title">Qué acepta esta versión</h2><p>Windows: <code>.evtx</code> o XML de eventos de Security y los eventos de Sysmon admitidos. Linux: texto de <code>sshd</code> con fechas tipo syslog, grupos sin transformar de <code>auditd</code> o capturas <code>inotify</code> del laboratorio. <strong>Aún no se analizan</strong> <code>/var/log/syslog</code>, <code>/var/log/messages</code> ni los eventos del canal Windows <code>System</code>. El límite actual es 5 MB por EVTX y unos 750 KB por archivo de texto. Un <code>journal</code> binario, cualquier <code>.log</code> arbitrario o un PDF no son formatos admitidos. Si importas registros reales, revisa si contienen nombres, rutas o IP sensibles antes de compartirlos. La IA es opcional y solo recibe eventos seleccionados tras tu consentimiento.</p><p>Referencia: <a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wevtutil" target="_blank" rel="noopener noreferrer">exportación de Windows</a> · <a href="https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4660" target="_blank" rel="noopener noreferrer">evento 4660</a> · <a href="https://learn.microsoft.com/en-us/windows/security/operating-system-security/sysmon/read-tune-sysmon-events" target="_blank" rel="noopener noreferrer">canal Sysmon</a> · <a href="https://help.ubuntu.com/community/LinuxLogFiles" target="_blank" rel="noopener noreferrer">registros Ubuntu</a> · <a href="https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html-single/configuring_basic_system_settings/index" target="_blank" rel="noopener noreferrer">registros RHEL</a>.</p></section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,13 @@
+type=SYSCALL msg=audit(1727092801.100:401): arch=c000003e syscall=257 success=yes exit=3 auid=1000 uid=1000 comm="nano" exe="/usr/bin/nano" key="soc_files"
+type=PATH msg=audit(1727092801.100:401): item=0 name="/home/ana/documentos/informe.txt" inode=12345 nametype=CREATE
+type=SYSCALL msg=audit(1727092868.200:402): arch=c000003e syscall=76 success=yes exit=0 auid=1000 uid=1000 comm="truncate" exe="/usr/bin/truncate" key="soc_files"
+type=PATH msg=audit(1727092868.200:402): item=0 name="/home/ana/documentos/informe.txt" inode=12345 nametype=NORMAL
+type=SYSCALL msg=audit(1727092952.300:403): arch=c000003e syscall=263 success=yes exit=0 auid=1000 uid=1000 comm="rm" exe="/usr/bin/rm" key="soc_files"
+type=PATH msg=audit(1727092952.300:403): item=0 name="/home/ana/documentos/informe.txt" inode=12345 nametype=DELETE
+type=SYSCALL msg=audit(1727093100.400:404): arch=c000003e syscall=316 success=yes exit=0 auid=1000 uid=1000 comm="mv" exe="/usr/bin/mv" key="soc_files"
+type=PATH msg=audit(1727093100.400:404): item=0 name="/home/ana/documentos/borrador.txt" inode=12346 nametype=DELETE
+type=PATH msg=audit(1727093100.400:404): item=1 name="/home/ana/documentos/final.txt" inode=12346 nametype=CREATE
+type=SYSCALL msg=audit(1727093200.500:405): arch=c000003e syscall=263 success=no exit=-13 auid=1000 uid=1000 comm="rm" exe="/usr/bin/rm" key="soc_files"
+type=PATH msg=audit(1727093200.500:405): item=0 name="/home/ana/documentos/final.txt" inode=12346 nametype=DELETE
+type=SYSCALL msg=audit(1727093300.600:406): arch=c000003e syscall=257 success=yes exit=3 auid=1000 uid=1000 comm="editor" exe="/usr/bin/editor" key="soc_files"
+type=PATH msg=audit(1727093300.600:406): item=0 name="/home/ana/documentos/final.txt" inode=12346 nametype=NORMAL

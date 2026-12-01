@@ -1,0 +1,16 @@
+.event-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.evidence-picker { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: .78rem; cursor: pointer; }
+.evidence-picker input { accent-color: var(--accent); width: 17px; height: 17px; }
+.section-heading > p { color: var(--muted); font-size: .85rem; }
+.review-item h3 { margin: 5px 0; font-size: 1rem; }
+.review-item.correction { border-color: #b994ff; }
+.review-item.correction span { color: #b994ff; }
+.review-item.question { border-color: var(--blue); }
+.review-item.question span { color: var(--blue); }
+.review-item.next { border-color: var(--accent); }
+.review-item.next span { color: var(--accent); }
+.source-links { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+.source-links a { color: var(--accent); border: 1px solid #356b67; border-radius: 5px; padding: 2px 6px; font-family: ui-monospace, monospace; font-size: .72rem; text-decoration: none; }
+.source-links a:hover { text-decoration: underline; }
+button:disabled { opacity: .6; cursor: wait; }
+@media (max-width: 720px) { .event-top { align-items: start; flex-direction: column; } }

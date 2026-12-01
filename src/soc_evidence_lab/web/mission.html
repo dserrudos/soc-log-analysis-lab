@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Misiones SOC · SOC Evidence Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="files.css">
+  <link rel="stylesheet" href="mission.css">
+</head>
+<body>
+  <header class="app-header"><a href="files.html" class="brand">◇ SOC Evidence Lab</a><span>Misiones de investigación</span><span class="local-badge">● LOCAL · CASOS FICTICIOS</span></header>
+  <main class="files-layout mission-layout">
+    <div class="page-heading"><div><p class="eyebrow">PRACTICA COMO ANALISTA SOC</p><h1>Recibe una alerta. Investiga. Decide.</h1><p>Abre fuentes, selecciona las evidencias que justifican tu decisión y recibe una revisión. Puedes dejar la misión a medias y retomarla.</p></div><a class="button-secondary" href="files.html">Ir a los registros</a></div>
+
+    <section class="panel mission-launch" aria-labelledby="launchTitle">
+      <div><p class="eyebrow">01 / ELEGIR TURNO</p><h2 id="launchTitle">Tu próxima misión</h2><p class="muted">Cada misión dura unos 15–20 minutos. Los datos se generan en local y están marcados como ficticios.</p></div>
+      <div class="mission-launch-controls"><label for="missionSelect">Caso</label><select id="missionSelect"><option value="">Cargando misiones…</option></select><p id="missionSummary" class="muted"></p><div class="mission-launch-actions"><button id="startMission" class="button-primary" type="button">Empezar misión</button><button id="resumeMission" class="button-secondary" type="button" hidden>Retomar progreso guardado</button><button id="deleteMissionProgress" class="button-quiet" type="button" hidden>Borrar progreso</button></div></div>
+    </section>
+    <p id="missionStatus" class="status" role="status">Elige un caso para comenzar.</p>
+
+    <div id="missionWorkspace" hidden>
+      <section class="panel mission-brief"><div class="mission-brief-head"><div><p class="eyebrow">02 / ALERTA RECIBIDA</p><h2 id="activeMissionTitle"></h2></div><span class="synthetic-badge">CASO FICTICIO</span></div><p id="missionContext"></p><p id="missionTask" class="mission-task"></p><p id="missionProgress" class="muted"></p></section>
+
+      <section class="panel mission-sources" aria-labelledby="sourcesTitle"><div class="panel-head"><div><p class="eyebrow">FUENTES DISPONIBLES</p><h2 id="sourcesTitle">Pide la siguiente prueba</h2></div><span class="muted">Las fuentes se abren por etapas</span></div><div id="missionStages" class="mission-stage-grid"></div><div class="mission-hint"><button id="showHint" class="button-secondary" type="button">Pedir una pista</button><p id="hintText" class="muted" aria-live="polite">Puedes pedir dos pistas sin revelar la solución.</p></div></section>
+
+      <div class="view-bar"><div><p class="eyebrow">03 / INVESTIGACIÓN</p><h2>Reconstruye los hechos</h2></div><div class="view-switch" role="group" aria-label="Vista de la misión"><button id="missionPanoramaButton" class="active" aria-pressed="true" type="button">Panorama</button><button id="missionInvestigationButton" aria-pressed="false" type="button">Investigación</button></div></div>
+      <section class="filter-card" aria-label="Filtros de misión"><label>Tipo<select id="missionCategory"><option value="all">Todos los eventos</option><option value="auth">Autenticación</option><option value="file">Archivos</option></select></label><label>Buscar<input id="missionSearch" type="search" placeholder="Cuenta, ruta, IP, evento…"></label><span id="missionVisibleCount">0 eventos disponibles</span></section>
+      <section id="missionPanorama" class="mission-panorama"><div id="missionMetrics" class="metrics"></div><div class="panel"><div class="panel-head"><div><p class="eyebrow">CRONOLOGÍA</p><h2>Eventos disponibles</h2></div><span class="muted">Marca las pruebas que citarás</span></div><div id="missionEventList" class="mission-event-list"></div></div></section>
+      <section id="missionInvestigation" class="mission-investigation" hidden><div class="panel"><p class="eyebrow">EVENTOS</p><div id="missionEventNav" class="mission-event-nav"></div></div><aside class="panel detail-panel"><p class="eyebrow">FUENTE ORIGINAL · FICTICIA</p><h2 id="missionDetailTitle">Selecciona un evento</h2><dl id="missionDetailFields"></dl><pre id="missionRaw">Aquí aparecerá el registro original.</pre><label class="mission-evidence-control"><input id="missionDetailEvidence" type="checkbox"> Citar este evento como evidencia</label></aside></section>
+
+      <section class="panel mission-decision" aria-labelledby="decisionTitle"><div class="panel-head"><div><p class="eyebrow">04 / TU DECISIÓN</p><h2 id="decisionTitle">Redacta el informe breve de turno</h2></div><span id="saveState" class="muted">Progreso guardado en este navegador</span></div><div class="mission-form-grid"><label>Hipótesis principal o alternativa<textarea id="missionHypothesis" rows="3" placeholder="Por ejemplo: podría ser una tarea autorizada, pero…"></textarea></label><label>Qué falta confirmar<textarea id="missionUnknowns" rows="3" placeholder="Por ejemplo: validar con el dueño de la cuenta y revisar el ticket de cambio."></textarea></label></div><fieldset class="mission-decision-options"><legend>¿Qué harías ahora?</legend><label><input type="radio" name="missionDecision" value="close"> Cerrar</label><label><input type="radio" name="missionDecision" value="investigate"> Seguir investigando</label><label><input type="radio" name="missionDecision" value="escalate"> Escalar</label></fieldset><label class="mission-rationale">Justifica tu decisión con los ID de los eventos y explica sus límites<textarea id="missionRationale" rows="4" placeholder="Los eventos WIN-03 y WIN-04 muestran…, pero no permiten afirmar…"></textarea></label><div class="mission-evidence-summary"><div class="mission-evidence-head"><strong>Evidencias seleccionadas</strong><div><button id="selectAllEvidence" class="button-quiet" type="button">Seleccionar todos los disponibles</button><button id="clearEvidence" class="button-quiet" type="button">Quitar selección</button></div></div><p id="missionEvidenceSummary" class="muted" aria-live="polite">Aún no has marcado eventos.</p></div><div class="mission-decision-actions"><button id="reviewMission" class="button-primary" type="button">Revisar mi decisión</button><button id="downloadReport" class="button-secondary" type="button" disabled>Descargar informe .md</button></div><div id="missionFeedback" class="mission-feedback" hidden aria-live="polite"></div></section>
+      <section class="panel mission-ai" aria-labelledby="missionAiTitle"><p class="eyebrow">05 / TUTOR OPCIONAL</p><h2 id="missionAiTitle">Contrasta tu razonamiento con IA</h2><p id="missionAiStatus" class="muted" role="status">Comprobando disponibilidad de IA…</p><p class="muted">Enviarás tu decisión, tus tres notas y los campos normalizados de los eventos ficticios que hayas marcado. No se envían las líneas originales ni tu clave API. La revisión por reglas sigue disponible sin IA.</p><label class="mission-ai-control"><input id="missionAiAnonymize" type="checkbox" checked> Anonimizar cuenta, equipo, IP, rutas y procesos</label><label class="mission-ai-control"><input id="missionAiConsent" type="checkbox"> Acepto enviar estos datos al proveedor de IA para esta revisión</label><button id="reviewMissionAi" class="button-secondary" type="button" disabled>Revisar con IA</button><div id="missionAiFeedback" class="mission-feedback" hidden aria-live="polite"></div></section>
+    </div>
+    <p class="footnote">Las misiones usan registros sintéticos. La revisión guiada usa reglas explicables; la IA es opcional y puede equivocarse. El progreso se guarda solo en este navegador; el informe se descarga en tu equipo.</p>
+  </main>
+  <script src="learning.js?v=1"></script>
+  <script src="mission.js?v=learning1"></script>
+</body>
+</html>

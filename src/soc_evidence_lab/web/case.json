@@ -1,0 +1,15 @@
+{
+  "id": "ssh-01",
+  "title": "¿Qué ocurrió con la cuenta ana?",
+  "context": "En api-lab-01 se registraron varios intentos SSH. Los datos son ficticios. La dirección 203.0.113.44 pertenece a un rango reservado para documentación.",
+  "events": [
+    {"id":"LNX-001","time":"10:02:14","type":"failed","title":"Contraseña rechazada","summary":"Intento fallido para ana desde 203.0.113.44.","raw":"sshd: Failed password for ana from 203.0.113.44"},
+    {"id":"LNX-002","time":"10:02:39","type":"failed","title":"Contraseña rechazada","summary":"Segundo intento fallido desde la misma IP.","raw":"sshd: Failed password for ana from 203.0.113.44"},
+    {"id":"LNX-003","time":"10:03:01","type":"failed","title":"Contraseña rechazada","summary":"Tercer intento fallido desde la misma IP.","raw":"sshd: Failed password for ana from 203.0.113.44"},
+    {"id":"LNX-004","time":"10:03:45","type":"failed","title":"Contraseña rechazada","summary":"Cuarto intento fallido desde la misma IP.","raw":"sshd: Failed password for ana from 203.0.113.44"},
+    {"id":"LNX-005","time":"10:04:10","type":"failed","title":"Contraseña rechazada","summary":"Quinto intento fallido desde la misma IP.","raw":"sshd: Failed password for ana from 203.0.113.44"},
+    {"id":"LNX-006","time":"10:05:48","type":"failed","title":"Contraseña rechazada","summary":"Sexto intento fallido desde la misma IP.","raw":"sshd: Failed password for ana from 203.0.113.44"},
+    {"id":"LNX-007","time":"10:06:12","type":"success","title":"Contraseña aceptada","summary":"Autenticación correcta de la cuenta ana desde 203.0.113.44.","raw":"sshd: Accepted password for ana from 203.0.113.44"},
+    {"id":"LNX-008","time":"10:08:42","type":"closed","title":"Sesión cerrada","summary":"Se registra el cierre de una sesión de ana. Esta línea aislada no muestra todos los detalles de la sesión.","raw":"sshd: pam_unix(sshd:session): session closed for user ana"}
+  ]
+}

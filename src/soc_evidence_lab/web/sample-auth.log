@@ -1,0 +1,4 @@
+Sep 23 09:12:01 lab-linux sshd[1201]: Failed password for ana from 203.0.113.44 port 51201 ssh2
+Sep 23 09:13:18 lab-linux sshd[1202]: Failed password for ana from 203.0.113.44 port 51202 ssh2
+Sep 23 09:15:04 lab-linux sshd[1203]: Failed password for ana from 203.0.113.44 port 51203 ssh2
+Sep 23 09:17:43 lab-linux sshd[1204]: Accepted password for ana from 203.0.113.44 port 51204 ssh2

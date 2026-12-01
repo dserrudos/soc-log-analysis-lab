@@ -1,0 +1,77 @@
+.mission-layout { max-width:1300px; }
+.learning-panel { margin-top:18px; line-height:1.6; }
+.learning-panel[hidden],#fieldGuide[hidden] { display:none; }
+.learning-document,.learning-question { margin:16px 0; padding:16px; border:1px solid #456477; border-radius:10px; background:#0d2030; min-width:0; }
+.learning-document p { overflow-wrap:anywhere; }
+.learning-option { display:flex; align-items:flex-start; gap:10px; margin:12px 0; cursor:pointer; }
+.learning-option input { margin-top:6px; accent-color:#7de0bd; flex-shrink:0; }
+.field-table { width:100%; border-collapse:collapse; font-size:.85rem; }
+.field-table th,.field-table td { padding:10px 6px; border-bottom:1px solid #456477; text-align:left; vertical-align:top; white-space:normal; }
+.field-table th { color:#a1ebd3; }
+#missionRaw mark { background:#31574e; color:#ddfff0; border-radius:2px; }
+.mission-launch { display:grid; grid-template-columns:1fr 1fr; gap:28px; background:linear-gradient(125deg,#142b3a,#112338); }
+.mission-launch h2,.mission-brief h2 { margin-bottom:8px; }
+.mission-launch-controls { display:grid; align-content:start; gap:9px; }
+.mission-launch-controls label,.mission-form-grid label,.mission-rationale { color:#d5e0ec; font-size:.88rem; }
+.mission-launch-controls select,.mission-decision textarea { width:100%; border:1px solid #49657c; border-radius:8px; background:#091827; color:var(--ink); padding:10px; font:inherit; }
+.mission-launch-controls select { min-height:44px; }
+.mission-launch-controls p { margin:0 0 8px; }
+.mission-launch-actions,.mission-decision-actions { display:flex; gap:10px; flex-wrap:wrap; }
+.mission-layout > .status { margin:12px 0; }
+.mission-brief { margin-top:18px; background:linear-gradient(135deg,#142e3a,#15243b); }
+.mission-brief-head { display:flex; align-items:start; justify-content:space-between; gap:16px; }
+.mission-brief p { line-height:1.65; }
+.mission-task { padding:12px 14px; border-left:3px solid #7de0bd; background:#0d2630; }
+.mission-sources { margin-top:16px; }
+.mission-stage-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.mission-stage { padding:15px; border:1px solid #34566b; border-radius:10px; background:#0d2030; }
+.mission-stage.locked { opacity:.75; }
+.mission-stage span { color:#82dec7; font-size:.75rem; font-weight:700; }
+.mission-stage h3 { margin:8px 0; font-size:1rem; }
+.mission-stage p { margin:0 0 12px; color:var(--muted); font-size:.83rem; line-height:1.5; }
+.mission-stage button { font:inherit; cursor:pointer; }
+.mission-stage button:disabled { cursor:default; opacity:.7; }
+.mission-hint { display:flex; align-items:center; gap:12px; margin-top:16px; }
+.mission-hint p { margin:0; font-size:.84rem; }
+.mission-panorama { display:grid; gap:16px; }
+.mission-panorama[hidden],.mission-investigation[hidden] { display:none; }
+.mission-investigation { display:grid; grid-template-columns:minmax(300px,1fr) minmax(350px,1.1fr); gap:16px; }
+.mission-event-list,.mission-event-nav { display:grid; gap:10px; }
+.mission-event-card { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:10px; border:1px solid #36516c; border-radius:9px; background:#0d1d2d; padding:13px; }
+.mission-event-card:hover { border-color:#56bcb4; }
+.mission-event-card button,.mission-event-nav button { width:100%; border:0; background:transparent; color:var(--ink); text-align:left; font:inherit; cursor:pointer; }
+.mission-event-card small,.mission-event-nav small { display:block; margin-top:5px; color:var(--muted); }
+.mission-event-card label { display:flex; align-items:center; gap:7px; color:#bce8d8; font-size:.8rem; white-space:nowrap; }
+.mission-event-card input,.mission-evidence-control input { width:17px; height:17px; accent-color:#6fe1bb; }
+.mission-event-nav button { padding:12px; border:1px solid #36516c; border-radius:9px; background:#0d1d2d; }
+.mission-event-nav button.active { border-color:#7bd9c3; background:#15374a; }
+.mission-investigation .detail-panel pre { max-height:300px; }
+.mission-evidence-control { display:flex; gap:8px; align-items:center; color:#c9eee2; font-size:.83rem; }
+.mission-decision { margin-top:18px; }
+.mission-decision .panel-head { margin-bottom:16px; }
+.mission-form-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.mission-form-grid label,.mission-rationale { display:grid; gap:7px; }
+.mission-decision textarea { resize:vertical; min-height:84px; }
+.mission-decision-options { display:flex; flex-wrap:wrap; gap:14px; margin:18px 0; border:1px solid #36516c; border-radius:9px; padding:12px 16px; }
+.mission-decision-options legend { color:var(--muted); font-size:.85rem; padding:0 7px; }
+.mission-decision-options label { display:flex; gap:6px; align-items:center; font-size:.86rem; }
+.mission-decision-options input { accent-color:#6fe1bb; }
+.mission-evidence-summary { margin:16px 0; padding:13px; border:1px solid #2d5062; border-radius:9px; background:#0c2130; }
+.mission-evidence-summary p { margin:5px 0 0; }
+.mission-evidence-head { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.mission-evidence-head div { display:flex; flex-wrap:wrap; gap:6px; }
+.mission-evidence-head button { font-size:.8rem; }
+.mission-feedback { margin-top:18px; padding:16px; border:1px solid #3a6670; border-radius:9px; background:#0d2634; }
+.mission-feedback[hidden] { display:none; }
+.mission-feedback h3 { margin:0 0 10px; }
+.mission-feedback p { margin:10px 0; line-height:1.55; }
+.mission-feedback .good { color:#b5f0cd; }.mission-feedback .improve { color:#ffd1af; }.mission-feedback .caution { color:#f1e4ab; }
+.mission-decision-actions button:disabled { opacity:.5; cursor:not-allowed; }
+.mission-ai { margin-top:18px; }
+.mission-ai h2 { margin:6px 0 10px; }
+.mission-ai-control { display:flex; align-items:flex-start; gap:9px; margin:12px 0; color:#d5e0ec; font-size:.88rem; }
+.mission-ai-control input { margin-top:3px; accent-color:#6fe1bb; }
+.mission-ai button:disabled { opacity:.5; cursor:not-allowed; }
+.mission-ai-answer { white-space:pre-wrap; overflow-wrap:anywhere; }
+@media(max-width:900px) { .mission-launch,.mission-investigation,.mission-form-grid { grid-template-columns:1fr; } .mission-stage-grid { grid-template-columns:1fr; } }
+@media(max-width:600px) { .mission-brief-head,.mission-hint,.mission-evidence-head { align-items:start; flex-direction:column; } .mission-event-card { grid-template-columns:1fr; } }

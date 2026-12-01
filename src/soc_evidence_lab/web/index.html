@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SOC Evidence Lab · Caso 01</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="refinements.css">
+  </head>
+  <body>
+    <main>
+      <section class="hero">
+        <p class="eyebrow">SOC EVIDENCE LAB · PROTOTIPO LOCAL</p>
+        <h1>Investiga con pruebas, no con intuiciones.</h1>
+        <p>Un caso de SSH para practicar qué demuestra un log y qué sigue siendo una hipótesis.</p>
+        <p><a class="button-secondary" href="files.html">Abrir actividad de archivos →</a></p>
+        <div class="notice">Tu respuesta se revisa en la VM Ubuntu. No se envía a servicios externos ni a una IA.</div>
+      </section>
+      <section class="case-card">
+        <div><p class="eyebrow">CASO 01 · LINUX</p><h2>¿Qué ocurrió con <code>ana</code>?</h2><p id="caseContext">Cargando el caso…</p></div>
+        <div class="goal"><span>Objetivo</span><strong>Escribe una conclusión defendible</strong></div>
+      </section>
+      <section aria-labelledby="timeline-title">
+        <div class="section-heading"><div><p class="eyebrow">REGISTROS</p><h2 id="timeline-title">Línea temporal</h2></div><p id="selectedCount">0 eventos seleccionados</p></div>
+        <div id="timeline" class="timeline" aria-live="polite"></div>
+      </section>
+      <section class="workbench">
+        <div class="conclusion-card">
+          <p class="eyebrow">TU CONCLUSIÓN</p><h2>Explica qué crees que pasó</h2>
+          <label for="conclusion">Selecciona los registros que usas como prueba y explica qué crees que pasó.</label>
+          <textarea id="conclusion" rows="6" placeholder="Ejemplo: Desde la IP ... hubo varios fallos y después un acceso correcto. Parece compatible con..."></textarea>
+          <button id="review" class="button-primary">Revisar mi conclusión</button>
+          <p class="fine-print">Este prototipo usa reglas explícitas. La IA real se añadirá cuando pueda citar eventos y superar pruebas de seguridad.</p>
+        </div>
+        <div id="reviewPanel" class="review-card" aria-live="polite"><p class="eyebrow">REVISIÓN</p><h2>Primero escribe tu conclusión</h2><p>Después compararemos cada idea con los registros disponibles.</p></div>
+      </section>
+    </main>
+    <template id="eventTemplate"><article class="event"><time></time><div class="event-dot"></div><div class="event-content"><div class="event-top"><span class="event-id"></span><label class="evidence-picker"><input type="checkbox"> Usar como prueba</label></div><h3></h3><p></p><code></code></div></article></template>
+    <script src="app.js"></script>
+  </body>
+</html>

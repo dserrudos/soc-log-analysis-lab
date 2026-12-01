@@ -1,0 +1,33 @@
+SOC EVIDENCE LAB - PRUEBA CON DATOS REALES
+
+Abre http://127.0.0.1:18081/files.html y usa "Seleccionar archivo".
+Importa cada fuente por separado; todas se añadirán al mismo caso.
+
+1. windows-file-activity.xml
+   Exportación real de Seguridad de Windows: 2 eventos 4663 de escritura
+   sobre los archivos de 01-windows. El evento prueba uso del derecho
+   de escritura, no por sí solo el contenido final del archivo.
+
+2. 02-linux/linux-file-inotify.jsonl
+   Captura real de 10 notificaciones del kernel Linux; el laboratorio
+   consolida 6 acciones de creación, edición, renombrado y borrado.
+   inotify no identifica la cuenta ni el proceso que causó el cambio.
+
+3. 02-linux/linux-ssh-auth.log
+   Seis líneas originales de /var/log/auth.log. Tres son rechazos de
+   un usuario inexistente en SSH local; los otros tres cierres se omiten.
+   No hubo verificación de contraseña: no concluyas fuerza bruta exitosa.
+
+4. windows-auth.xml
+   Veinte eventos 4624 recientes del registro Seguridad de Windows.
+   En esta muestra pertenecen a cuentas de servicio del sistema, no a un
+   inicio de sesión interactivo del usuario del equipo. Revisa TargetUserName y
+   LogonType antes de interpretarlos. No se simuló un acceso fallido
+   a Windows.
+
+Los archivos .txt de 01-windows y 02-linux son los objetos de práctica
+que se crearon/modificaron para producir actividad. No son logs y no
+deben importarse como tales.
+
+Estos registros pueden incluir nombre de cuenta, ruta local, SID o IP.
+Revísalos antes de compartir la carpeta fuera de tu equipo.
